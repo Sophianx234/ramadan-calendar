@@ -25,7 +25,7 @@ const ERROR_LEVELS: { value: ErrorLevel; label: string }[] = [
 ];
 
 export function QrGenerator() {
-  const [url, setUrl] = useState("https://yourdomain.com");
+  const [url, setUrl] = useState("https://ramadan-calendar-two.vercel.app/");
   const [color, setColor] = useState<string>("#133a2b");
   const [errorLevel, setErrorLevel] = useState<ErrorLevel>("Q");
   const [svgMarkup, setSvgMarkup] = useState<string>("");
@@ -57,7 +57,9 @@ export function QrGenerator() {
       })
       .catch(() => {
         if (!cancelled) {
-          setError("Enter a valid URL (for example: https://yourdomain.com).");
+          setError(
+            "Enter a valid URL (for example: https://ramadan-calendar-two.vercel.app/)."
+          );
         }
       });
 
@@ -152,7 +154,7 @@ export function QrGenerator() {
                   type="url"
                   value={url}
                   onChange={(event) => setUrl(event.target.value)}
-                  placeholder="https://yourdomain.com"
+                  placeholder="https://ramadan-calendar-two.vercel.app/"
                   autoCapitalize="none"
                   autoCorrect="off"
                   className="mt-2 w-full rounded-[8px] border border-[var(--line-soft)] bg-background px-3.5 py-2.5 text-[16px] text-foreground outline-none transition-[border-color,box-shadow] duration-150 focus:border-forest focus:shadow-[0_0_0_3px_rgba(19,58,43,0.1)]"
