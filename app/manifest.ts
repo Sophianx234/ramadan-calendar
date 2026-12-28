@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Daily Quran, Zikr, and advice audio reminders for Day 1 to Day 30.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#133a2b",
+    background_color: "#071429",
+    theme_color: "#071429",
   };
 }

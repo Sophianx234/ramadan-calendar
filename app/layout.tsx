@@ -33,8 +33,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#133a2b" },
+    { media: "(prefers-color-scheme: light)", color: "#071429" },
+    { media: "(prefers-color-scheme: dark)", color: "#071429" },
   ],
 };
 
@@ -48,7 +48,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${amiri.variable} antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground selection:bg-surface-tint selection:text-forest">
+      <body className="min-h-full bg-background text-foreground selection:bg-gold/25 selection:text-gold">
         {children}
       </body>
     </html>

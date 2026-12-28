@@ -388,7 +388,7 @@ export function RamadanCalendarApp() {
       : 0;
 
   return (
-    <div className="min-h-[100svh] w-full overflow-x-clip bg-background px-3 py-5 sm:px-6 sm:py-10">
+    <div className="min-h-[100svh] w-full overflow-x-clip px-3 py-5 sm:px-6 sm:py-10">
       {/* Single shared audio element for seamless playback */}
       <audio
         ref={audioRef}
@@ -424,31 +424,31 @@ export function RamadanCalendarApp() {
         <div className="frame-inner w-full min-w-0 px-4 py-8 sm:px-10 sm:py-12 md:px-12 md:py-14">
           {/* Ceremonial Header */}
           <header className="relative text-center">
-            <p className="hero-enter text-[11px] font-medium uppercase tracking-[0.24em] text-moss sm:tracking-[0.28em]">
+            <p className="hero-enter text-[11px] font-medium uppercase tracking-[0.26em] text-gold/90 sm:tracking-[0.3em]">
               A Month of Reflection &amp; Renewal
             </p>
 
             <div className="mt-5 grid items-end gap-4 md:grid-cols-[150px_1fr_150px] lg:grid-cols-[180px_1fr_180px]">
-              <MosqueSilhouette className="hidden h-auto w-full text-forest/90 md:block" />
+              <MosqueSilhouette className="hidden h-auto w-full text-gold-mid/95 md:block" />
 
               <div className="hero-enter hero-enter-d1 min-w-0">
-                <h1 className="font-extrabold text-[clamp(1.85rem,7.2vw,3.15rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-forest">
+                <h1 className="text-[clamp(1.85rem,7.2vw,3.2rem)] font-semibold leading-[1.06] tracking-[0.06em] text-gold">
                   RAMADAN 30
                   <br />
                   DAY CALENDAR
                 </h1>
-                <p className="mt-3 text-[15px] font-normal tracking-[0.005em] text-moss sm:text-[16px]">
+                <p className="mt-3 text-[15px] font-normal tracking-[0.03em] text-ivory/80 sm:text-[16px]">
                   Thirty days · Thirty daily audio reminders
                 </p>
               </div>
 
-              <MosqueSilhouette className="hidden h-auto w-full text-forest/90 md:block" />
+              <MosqueSilhouette className="hidden h-auto w-full text-gold-mid/95 md:block" />
             </div>
 
             <div className="mx-auto mt-8 max-w-[820px] border-t border-[var(--line-soft)]" />
 
             <div
-              className="mt-4 flex items-center justify-center gap-4 text-[10px] text-forest/70"
+              className="mt-4 flex items-center justify-center gap-4 text-[10px] text-gold"
               aria-hidden="true"
             >
               <span>✦</span>
@@ -456,7 +456,7 @@ export function RamadanCalendarApp() {
               <span>✦</span>
             </div>
 
-            <p className="hero-enter hero-enter-d2 mx-auto mt-3 max-w-[52ch] text-[13.5px] leading-relaxed text-[var(--muted)] sm:text-[14px]">
+            <p className="hero-enter hero-enter-d2 mx-auto mt-3 max-w-[52ch] text-[13.5px] leading-relaxed text-ivory/85 sm:text-[14px]">
               Choose a day to listen to its daily Quran, Zikr, and advice audio
               reminder throughout the blessed month.
             </p>
@@ -464,7 +464,7 @@ export function RamadanCalendarApp() {
 
           {/* The 30 Days Section */}
           <section aria-labelledby="days-heading" className="mt-10 sm:mt-11">
-            <div className="ornament-rule mb-5 text-[11px] font-medium uppercase tracking-[0.26em] text-forest">
+            <div className="ornament-rule mb-5 text-[11px] font-medium uppercase tracking-[0.28em] text-gold/90">
               <span id="days-heading">The 30 Days</span>
             </div>
 
@@ -496,28 +496,28 @@ export function RamadanCalendarApp() {
                         : `Day ${day.day}${isToday ? ", today" : ""}${isCompleted ? ", completed" : ""}`
                     }
                     onClick={() => handleOpenDay(day)}
-                    className="cal-tile flex min-h-[84px] min-w-0 flex-col justify-between rounded-[7px] px-3.5 py-3 text-left sm:min-h-[88px]"
+                    className="cal-tile flex min-h-[86px] min-w-0 flex-col justify-between px-3.5 py-3 text-left sm:min-h-[90px]"
                   >
                     <div className="flex w-full items-start justify-between">
                       {isLocked ? (
                         <Lock
-                          className="h-[15px] w-[15px] shrink-0 text-moss/65"
+                          className="h-[15px] w-[15px] shrink-0 text-gold/50"
                           strokeWidth={1.6}
                         />
                       ) : (
                         <CrescentIcon
                           className={`h-[17px] w-[17px] shrink-0 ${
-                            isSelected ? "text-white/90" : "text-forest/75"
+                            isSelected ? "text-gold-ink/85" : "text-gold/85"
                           }`}
                         />
                       )}
                       <span
                         className={`text-[22px] font-semibold leading-none tracking-[-0.02em] tabular-nums ${
                           isSelected
-                            ? "text-white"
+                            ? "text-gold-ink"
                             : isLocked
-                              ? "text-moss/70"
-                              : "text-forest"
+                              ? "text-gold/45"
+                              : "text-gold"
                         }`}
                       >
                         {day.padded}
@@ -527,7 +527,11 @@ export function RamadanCalendarApp() {
                     <div className="flex w-full items-center justify-between">
                       <span
                         className={`text-[10px] font-medium uppercase tracking-[0.14em] tabular-nums ${
-                          isSelected ? "text-white/80" : "text-moss"
+                          isSelected
+                            ? "text-gold-ink/75"
+                            : isLocked
+                              ? "text-[var(--muted)]/70"
+                              : "text-[var(--muted)]"
                         }`}
                       >
                         {isToday && !isSelected ? "Today" : `Day ${day.padded}`}
@@ -536,14 +540,14 @@ export function RamadanCalendarApp() {
                       {isThisPlaying ? (
                         <Volume2
                           className={`h-3 w-3 shrink-0 ${
-                            isSelected ? "text-white" : "text-forest"
+                            isSelected ? "text-gold-ink" : "text-gold"
                           }`}
                           strokeWidth={1.75}
                         />
                       ) : isCompleted ? (
                         <Check
                           className={`h-3 w-3 shrink-0 ${
-                            isSelected ? "text-white/90" : "text-forest"
+                            isSelected ? "text-gold-ink" : "text-gold"
                           }`}
                           strokeWidth={2.25}
                         />
@@ -557,20 +561,20 @@ export function RamadanCalendarApp() {
 
           {/* Quiet progress summary + closing blessing */}
           <footer className="mt-10 flex flex-col items-center gap-2 text-center">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-moss tabular-nums">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold/75 tabular-nums">
               {completedDays.length} / 30 days completed
             </p>
-            <p className="text-[14px] font-normal tracking-[0.005em] text-moss">
+            <p className="text-[14px] font-normal tracking-[0.02em] text-ivory/75">
               May this month bring peace, purpose &amp; blessings{" "}
-              <span className="text-forest/75">✦</span>
+              <span className="text-gold">✦</span>
             </p>
           </footer>
         </div>
       </main>
 
-      {/* Split-Layout Day Modal (Joyful Ramadan photo left · Audio player right) */}
+      {/* Split-Layout Day Modal (Unsplash photo left · Midnight navy & gold player right) */}
       <div
-        className="day-modal-backdrop fixed inset-0 z-40 bg-[#0d2a1f]/45 backdrop-blur-[3px]"
+        className="day-modal-backdrop fixed inset-0 z-40 bg-[#030a15]/75 backdrop-blur-[4px]"
         data-open={modalOpen}
         aria-hidden="true"
         onClick={handleCloseModal}
@@ -581,10 +585,10 @@ export function RamadanCalendarApp() {
         aria-modal="true"
         aria-label={`Day ${selectedDay.day} audio reminder`}
         data-open={modalOpen}
-        className="day-modal-panel fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-[780px] flex-col overflow-hidden rounded-[12px] bg-background shadow-[0_24px_64px_rgba(13,42,31,0.28),0_4px_16px_rgba(13,42,31,0.12)] md:flex-row"
+        className="day-modal-panel fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-[780px] flex-col overflow-hidden rounded-[12px] border border-[var(--line-strong)] bg-[var(--frame-bg)] shadow-[0_28px_72px_rgba(0,0,0,0.65)] md:flex-row"
       >
-        {/* Left: Warm editorial Ramadan photo */}
-        <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-surface-tint sm:h-[260px] md:h-auto md:w-[46%]">
+        {/* Left: Unsplash photo */}
+        <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[var(--surface)] sm:h-[260px] md:h-auto md:w-[46%]">
           <Image
             key={modalPhoto.src}
             src={modalPhoto.src}
@@ -601,7 +605,7 @@ export function RamadanCalendarApp() {
           <div>
             {/* Modal header */}
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-moss tabular-nums">
+              <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-gold/85 tabular-nums">
                 Day {selectedDay.padded} · Audio Reminder
               </p>
 
@@ -610,14 +614,14 @@ export function RamadanCalendarApp() {
                 type="button"
                 onClick={handleCloseModal}
                 aria-label="Close modal"
-                className="btn-press btn-outline -mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-forest"
+                className="btn-press btn-outline -mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-gold shadow-[0_0_0_1px_var(--line-soft)]"
               >
                 <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
 
             <div key={selectedDay.day} className="panel-swap mt-4">
-              <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.025em] text-forest sm:text-[36px]">
+              <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-gold sm:text-[36px]">
                 Day {selectedDay.day}
               </h2>
               <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--muted)]">
@@ -628,7 +632,7 @@ export function RamadanCalendarApp() {
             </div>
 
             {isSelectedLocked ? (
-              <div className="mt-6 flex items-center gap-3 rounded-[10px] bg-surface-tint px-4 py-3.5 text-[13.5px] font-medium text-forest">
+              <div className="mt-6 flex items-center gap-3 rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface)] px-4 py-3.5 text-[13.5px] font-medium text-gold">
                 <Lock className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>Available {formatUnlockDate(selectedDay.day)}</span>
               </div>
@@ -644,7 +648,7 @@ export function RamadanCalendarApp() {
                         ? `Pause Day ${selectedDay.day}`
                         : `Play Day ${selectedDay.day}`
                     }
-                    className="btn-press btn-forest inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-forest px-6 text-[14px] font-medium text-white shadow-[0_8px_20px_rgba(19,58,43,0.2)]"
+                    className="btn-press btn-gold inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[14px] font-semibold"
                   >
                     {isSelectedPlaying ? (
                       <>
@@ -686,10 +690,10 @@ export function RamadanCalendarApp() {
                     aria-label={`Day ${selectedDay.day} audio progress`}
                     className="audio-scrub w-full disabled:opacity-45"
                     style={{
-                      background: `linear-gradient(to right, #133a2b ${showingProgress}%, rgba(19,58,43,0.16) ${showingProgress}%)`,
+                      background: `linear-gradient(to right, #e5ca8c ${showingProgress}%, rgba(201,168,97,0.22) ${showingProgress}%)`,
                     }}
                   />
-                  <div className="mt-2 flex items-center justify-between text-[11.5px] font-medium text-moss tabular-nums">
+                  <div className="mt-2 flex items-center justify-between text-[11.5px] font-medium text-gold/80 tabular-nums">
                     <span>
                       {playingDayNum === selectedDay.day
                         ? formatTime(currentTime)
@@ -704,7 +708,7 @@ export function RamadanCalendarApp() {
                 </div>
 
                 {audioError && (
-                  <p className="mt-3 rounded-[6px] bg-surface-tint px-3.5 py-2 text-[12.5px] text-forest">
+                  <p className="mt-3 rounded-[6px] border border-[var(--line-soft)] bg-[var(--surface)] px-3.5 py-2 text-[12.5px] text-gold">
                     {audioError}
                   </p>
                 )}
@@ -715,7 +719,7 @@ export function RamadanCalendarApp() {
           {/* Footer controls: Mark complete + Prev/Next Day */}
           <div className="mt-7 flex items-center justify-between gap-3 border-t border-[var(--line-faint)] pt-5">
             {isSelectedLocked ? (
-              <span className="text-[12px] font-medium text-moss">
+              <span className="text-[12px] font-medium text-[var(--muted)]">
                 Locked until date arrives
               </span>
             ) : (
@@ -724,8 +728,8 @@ export function RamadanCalendarApp() {
                 onClick={() => toggleComplete(selectedDay.day)}
                 className={`btn-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium ${
                   isSelectedCompleted
-                    ? "bg-surface-tint text-forest"
-                    : "btn-outline bg-background text-moss shadow-[0_0_0_1px_var(--line-soft)]"
+                    ? "bg-gold/15 text-gold shadow-[0_0_0_1px_rgba(229,202,140,0.45)]"
+                    : "btn-outline bg-[var(--surface)] text-ivory/85 shadow-[0_0_0_1px_var(--line-soft)]"
                 }`}
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={2} />
@@ -739,7 +743,7 @@ export function RamadanCalendarApp() {
                 disabled={selectedDay.day <= 1}
                 onClick={() => handleStepDay(-1)}
                 aria-label="Previous day"
-                className="nav-square flex h-9 w-9 items-center justify-center rounded-[5px] text-forest disabled:pointer-events-none disabled:opacity-35"
+                className="nav-square flex h-9 w-9 items-center justify-center rounded-[5px] text-gold disabled:pointer-events-none disabled:opacity-30"
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.6} />
               </button>
@@ -748,7 +752,7 @@ export function RamadanCalendarApp() {
                 disabled={selectedDay.day >= 30}
                 onClick={() => handleStepDay(1)}
                 aria-label="Next day"
-                className="nav-square flex h-9 w-9 items-center justify-center rounded-[5px] text-forest disabled:pointer-events-none disabled:opacity-35"
+                className="nav-square flex h-9 w-9 items-center justify-center rounded-[5px] text-gold disabled:pointer-events-none disabled:opacity-30"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
               </button>
