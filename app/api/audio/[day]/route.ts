@@ -1,9 +1,5 @@
 import { NextRequest } from "next/server";
-import {
-  DRIVE_FILES,
-  getUnlockedRamadanDay,
-  googleDriveStreamUrl,
-} from "@/data/ramadan";
+import { DRIVE_FILES, googleDriveStreamUrl } from "@/data/ramadan";
 
 export async function GET(
   request: NextRequest,
@@ -14,12 +10,6 @@ export async function GET(
 
   if (!Number.isInteger(day) || day < 1 || day > 30) {
     return new Response("Invalid day", { status: 400 });
-  }
-
-  // Block streaming of future days server-side
-  const unlockedDay = getUnlockedRamadanDay();
-  if (day > unlockedDay) {
-    return new Response("This day is not available yet", { status: 403 });
   }
 
   const fileId = DRIVE_FILES[day];

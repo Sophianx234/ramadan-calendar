@@ -148,29 +148,6 @@ button,
   box-shadow: var(--shadow-gold);
 }
 
-.cal-tile[data-today="true"]:not([data-selected="true"]) {
-  box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-tile-hover);
-}
-
-.cal-tile[data-locked="true"] {
-  background: rgba(9, 22, 43, 0.55);
-  opacity: 0.52;
-  cursor: not-allowed;
-  box-shadow: 0 0 0 1px var(--line-faint);
-}
-
-.cal-tile[data-locked="true"]:active {
-  transform: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cal-tile[data-locked="true"]:hover {
-    background: rgba(9, 22, 43, 0.55);
-    box-shadow: 0 0 0 1px var(--line-faint);
-    transform: none;
-  }
-}
-
 /* Tactile button press */
 .btn-press {
   transition:

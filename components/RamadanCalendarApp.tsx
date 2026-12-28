@@ -13,18 +13,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Lock,
   Pause,
   Play,
   Volume2,
   X,
 } from "lucide-react";
-import {
-  RAMADAN_DAYS,
-  formatUnlockDate,
-  getUnlockedRamadanDay,
-  type RamadanDay,
-} from "@/data/ramadan";
+import { RAMADAN_DAYS, type RamadanDay } from "@/data/ramadan";
 
 const STORAGE_KEY = "ramadan-30-completed-days";
 const STORAGE_EVENT = "ramadan-30-storage-change";
@@ -80,18 +74,6 @@ function getCompletedDaysSnapshot(): number[] {
 
 function getCompletedDaysServerSnapshot(): number[] {
   return EMPTY_DAYS;
-}
-
-function subscribeNothing() {
-  return () => {};
-}
-
-function getUnlockedDayClient(): number {
-  return getUnlockedRamadanDay();
-}
-
-function getUnlockedDayServer(): number {
-  return 0;
 }
 
 function formatTime(seconds: number): string {
@@ -171,12 +153,6 @@ export function RamadanCalendarApp() {
     getCompletedDaysServerSnapshot
   );
 
-  const unlockedDay = useSyncExternalStore(
-    subscribeNothing,
-    getUnlockedDayClient,
-    getUnlockedDayServer
-  );
-
   const [selectedDayNum, setSelectedDayNum] = useState<number>(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [playingDayNum, setPlayingDayNum] = useState<number | null>(null);
@@ -230,9 +206,6 @@ export function RamadanCalendarApp() {
 
   const startDayAudio = useCallback(
     (day: RamadanDay) => {
-      if (day.day > unlockedDay) {
-        return;
-      }
       const audio = audioRef.current;
       if (!audio) return;
 
@@ -280,7 +253,7 @@ export function RamadanCalendarApp() {
           setAudioError("Unable to play this reminder right now. Please try again.");
         });
     },
-    [playingDayNum, isPlaying, unlockedDay]
+    [playingDayNum, isPlaying]
   );
 
   const handleOpenDay = useCallback(
@@ -288,11 +261,9 @@ export function RamadanCalendarApp() {
       setSelectedDayNum(day.day);
       setAudioError(null);
       setModalOpen(true);
-      if (day.day <= unlockedDay) {
-        startDayAudio(day);
-      }
+      startDayAudio(day);
     },
-    [startDayAudio, unlockedDay]
+    [startDayAudio]
   );
 
   const handleCloseModal = useCallback(() => {
@@ -306,13 +277,11 @@ export function RamadanCalendarApp() {
       const nextDay = RAMADAN_DAYS[nextNum - 1];
       setSelectedDayNum(nextNum);
       setAudioError(null);
-      if (nextNum <= unlockedDay && isPlaying) {
+      if (isPlaying) {
         startDayAudio(nextDay);
-      } else if (nextNum > unlockedDay && audioRef.current && isPlaying) {
-        audioRef.current.pause();
       }
     },
-    [selectedDayNum, isPlaying, startDayAudio, unlockedDay]
+    [selectedDayNum, isPlaying, startDayAudio]
   );
 
   const handleSeek = useCallback((time: number) => {
@@ -381,7 +350,6 @@ export function RamadanCalendarApp() {
 
   const isSelectedPlaying = playingDayNum === selectedDay.day && isPlaying;
   const isSelectedCompleted = completedDays.includes(selectedDay.day);
-  const isSelectedLocked = selectedDay.day > unlockedDay;
   const showingProgress =
     playingDayNum === selectedDay.day && duration > 0
       ? Math.min(100, Math.max(0, (currentTime / duration) * 100))
@@ -470,15 +438,11 @@ export function RamadanCalendarApp() {
 
             <div className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-5 lg:grid-cols-6">
               {RAMADAN_DAYS.map((day) => {
-                const isLocked = day.day > unlockedDay;
-                const isToday = unlockedDay > 0 && day.day === unlockedDay;
                 const isSelected =
-                  !isLocked &&
-                  ((modalOpen && selectedDayNum === day.day) ||
-                    playingDayNum === day.day);
-                const isCompleted = !isLocked && completedDays.includes(day.day);
-                const isThisPlaying =
-                  !isLocked && playingDayNum === day.day && isPlaying;
+                  (modalOpen && selectedDayNum === day.day) ||
+                  playingDayNum === day.day;
+                const isCompleted = completedDays.includes(day.day);
+                const isThisPlaying = playingDayNum === day.day && isPlaying;
 
                 return (
                   <button
@@ -486,38 +450,20 @@ export function RamadanCalendarApp() {
                     type="button"
                     data-selected={isSelected}
                     data-completed={isCompleted}
-                    data-locked={isLocked}
-                    data-today={isToday}
                     aria-pressed={isSelected}
-                    aria-disabled={isLocked}
-                    aria-label={
-                      isLocked
-                        ? `Day ${day.day}, locked until ${formatUnlockDate(day.day)}`
-                        : `Day ${day.day}${isToday ? ", today" : ""}${isCompleted ? ", completed" : ""}`
-                    }
+                    aria-label={`Day ${day.day}${isCompleted ? ", completed" : ""}`}
                     onClick={() => handleOpenDay(day)}
                     className="cal-tile flex min-h-[86px] min-w-0 flex-col justify-between px-3.5 py-3 text-left sm:min-h-[90px]"
                   >
                     <div className="flex w-full items-start justify-between">
-                      {isLocked ? (
-                        <Lock
-                          className="h-[15px] w-[15px] shrink-0 text-gold/50"
-                          strokeWidth={1.6}
-                        />
-                      ) : (
-                        <CrescentIcon
-                          className={`h-[17px] w-[17px] shrink-0 ${
-                            isSelected ? "text-gold-ink/85" : "text-gold/85"
-                          }`}
-                        />
-                      )}
+                      <CrescentIcon
+                        className={`h-[17px] w-[17px] shrink-0 ${
+                          isSelected ? "text-gold-ink/85" : "text-gold/85"
+                        }`}
+                      />
                       <span
                         className={`text-[22px] font-semibold leading-none tracking-[-0.02em] tabular-nums ${
-                          isSelected
-                            ? "text-gold-ink"
-                            : isLocked
-                              ? "text-gold/45"
-                              : "text-gold"
+                          isSelected ? "text-gold-ink" : "text-gold"
                         }`}
                       >
                         {day.padded}
@@ -529,12 +475,10 @@ export function RamadanCalendarApp() {
                         className={`text-[10px] font-medium uppercase tracking-[0.14em] tabular-nums ${
                           isSelected
                             ? "text-gold-ink/75"
-                            : isLocked
-                              ? "text-[var(--muted)]/70"
-                              : "text-[var(--muted)]"
+                            : "text-[var(--muted)]"
                         }`}
                       >
-                        {isToday && !isSelected ? "Today" : `Day ${day.padded}`}
+                        Day {day.padded}
                       </span>
 
                       {isThisPlaying ? (
@@ -625,117 +569,101 @@ export function RamadanCalendarApp() {
                 Day {selectedDay.day}
               </h2>
               <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--muted)]">
-                {isSelectedLocked
-                  ? `This daily audio reminder unlocks on ${formatUnlockDate(selectedDay.day)}. Please check back on that day to listen.`
-                  : "Daily Quran, Zikr & advice recording. Take a quiet moment to listen and reflect."}
+                Daily Quran, Zikr &amp; advice recording. Take a quiet moment to
+                listen and reflect.
               </p>
             </div>
 
-            {isSelectedLocked ? (
-              <div className="mt-6 flex items-center gap-3 rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface)] px-4 py-3.5 text-[13.5px] font-medium text-gold">
-                <Lock className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                <span>Available {formatUnlockDate(selectedDay.day)}</span>
-              </div>
-            ) : (
-              <>
-                {/* Play / Pause Button */}
-                <div className="mt-6">
-                  <button
-                    type="button"
-                    onClick={() => startDayAudio(selectedDay)}
-                    aria-label={
-                      isSelectedPlaying
-                        ? `Pause Day ${selectedDay.day}`
-                        : `Play Day ${selectedDay.day}`
-                    }
-                    className="btn-press btn-gold inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[14px] font-semibold"
-                  >
-                    {isSelectedPlaying ? (
-                      <>
-                        <Pause className="h-4 w-4 fill-current" strokeWidth={1.5} />
-                        Pause Audio
-                      </>
-                    ) : (
-                      <>
-                        <Play
-                          className="h-4 w-4 translate-x-[0.5px] fill-current"
-                          strokeWidth={1.5}
-                        />
-                        {isLoading && playingDayNum === selectedDay.day
-                          ? "Loading…"
-                          : "Play Audio"}
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Scrub Bar */}
-                <div className="mt-5">
-                  <input
-                    type="range"
-                    min={0}
-                    max={
-                      playingDayNum === selectedDay.day && duration > 0
-                        ? duration
-                        : 100
-                    }
-                    step={0.1}
-                    value={
-                      playingDayNum === selectedDay.day && duration > 0
-                        ? currentTime
-                        : 0
-                    }
-                    disabled={playingDayNum !== selectedDay.day || duration <= 0}
-                    onChange={(event) => handleSeek(Number(event.target.value))}
-                    aria-label={`Day ${selectedDay.day} audio progress`}
-                    className="audio-scrub w-full disabled:opacity-45"
-                    style={{
-                      background: `linear-gradient(to right, #e5ca8c ${showingProgress}%, rgba(201,168,97,0.22) ${showingProgress}%)`,
-                    }}
-                  />
-                  <div className="mt-2 flex items-center justify-between text-[11.5px] font-medium text-gold/80 tabular-nums">
-                    <span>
-                      {playingDayNum === selectedDay.day
-                        ? formatTime(currentTime)
-                        : "0:00"}
-                    </span>
-                    <span>
-                      {playingDayNum === selectedDay.day && duration > 0
-                        ? formatTime(duration)
-                        : "—"}
-                    </span>
-                  </div>
-                </div>
-
-                {audioError && (
-                  <p className="mt-3 rounded-[6px] border border-[var(--line-soft)] bg-[var(--surface)] px-3.5 py-2 text-[12.5px] text-gold">
-                    {audioError}
-                  </p>
+            {/* Play / Pause Button */}
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => startDayAudio(selectedDay)}
+                aria-label={
+                  isSelectedPlaying
+                    ? `Pause Day ${selectedDay.day}`
+                    : `Play Day ${selectedDay.day}`
+                }
+                className="btn-press btn-gold inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[14px] font-semibold"
+              >
+                {isSelectedPlaying ? (
+                  <>
+                    <Pause className="h-4 w-4 fill-current" strokeWidth={1.5} />
+                    Pause Audio
+                  </>
+                ) : (
+                  <>
+                    <Play
+                      className="h-4 w-4 translate-x-[0.5px] fill-current"
+                      strokeWidth={1.5}
+                    />
+                    {isLoading && playingDayNum === selectedDay.day
+                      ? "Loading…"
+                      : "Play Audio"}
+                  </>
                 )}
-              </>
+              </button>
+            </div>
+
+            {/* Scrub Bar */}
+            <div className="mt-5">
+              <input
+                type="range"
+                min={0}
+                max={
+                  playingDayNum === selectedDay.day && duration > 0
+                    ? duration
+                    : 100
+                }
+                step={0.1}
+                value={
+                  playingDayNum === selectedDay.day && duration > 0
+                    ? currentTime
+                    : 0
+                }
+                disabled={playingDayNum !== selectedDay.day || duration <= 0}
+                onChange={(event) => handleSeek(Number(event.target.value))}
+                aria-label={`Day ${selectedDay.day} audio progress`}
+                className="audio-scrub w-full disabled:opacity-45"
+                style={{
+                  background: `linear-gradient(to right, #e5ca8c ${showingProgress}%, rgba(201,168,97,0.22) ${showingProgress}%)`,
+                }}
+              />
+              <div className="mt-2 flex items-center justify-between text-[11.5px] font-medium text-gold/80 tabular-nums">
+                <span>
+                  {playingDayNum === selectedDay.day
+                    ? formatTime(currentTime)
+                    : "0:00"}
+                </span>
+                <span>
+                  {playingDayNum === selectedDay.day && duration > 0
+                    ? formatTime(duration)
+                    : "—"}
+                </span>
+              </div>
+            </div>
+
+            {audioError && (
+              <p className="mt-3 rounded-[6px] border border-[var(--line-soft)] bg-[var(--surface)] px-3.5 py-2 text-[12.5px] text-gold">
+                {audioError}
+              </p>
             )}
           </div>
 
           {/* Footer controls: Mark complete + Prev/Next Day */}
           <div className="mt-7 flex items-center justify-between gap-3 border-t border-[var(--line-faint)] pt-5">
-            {isSelectedLocked ? (
-              <span className="text-[12px] font-medium text-[var(--muted)]">
-                Locked until date arrives
-              </span>
-            ) : (
-              <button
-                type="button"
-                onClick={() => toggleComplete(selectedDay.day)}
-                className={`btn-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium ${
-                  isSelectedCompleted
-                    ? "bg-gold/15 text-gold shadow-[0_0_0_1px_rgba(229,202,140,0.45)]"
-                    : "btn-outline bg-[var(--surface)] text-ivory/85 shadow-[0_0_0_1px_var(--line-soft)]"
-                }`}
-              >
-                <Check className="h-3.5 w-3.5" strokeWidth={2} />
-                {isSelectedCompleted ? "Completed" : "Mark complete"}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => toggleComplete(selectedDay.day)}
+              className={`btn-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium ${
+                isSelectedCompleted
+                  ? "bg-gold/15 text-gold shadow-[0_0_0_1px_rgba(229,202,140,0.45)]"
+                  : "btn-outline bg-[var(--surface)] text-ivory/85 shadow-[0_0_0_1px_var(--line-soft)]"
+              }`}
+            >
+              <Check className="h-3.5 w-3.5" strokeWidth={2} />
+              {isSelectedCompleted ? "Completed" : "Mark complete"}
+            </button>
 
             <div className="flex items-center gap-1.5">
               <button
