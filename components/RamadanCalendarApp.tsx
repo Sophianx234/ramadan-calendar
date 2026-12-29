@@ -26,8 +26,8 @@ const EMPTY_DAYS: number[] = [];
 
 const MODAL_PHOTOS = [
   {
-    src: "/images/unsplash-community.jpg",
-    alt: "Smiling Muslim women celebrating together outdoors during a gathering",
+    src: "/images/unsplash-masjidul-haram.jpg",
+    alt: "The Kaaba at Masjid al-Haram framed by an ornate stone archway at sunset",
   },
   {
     src: "/images/unsplash-mosque.jpg",
@@ -539,7 +539,7 @@ export function RamadanCalendarApp() {
             alt={modalPhoto.alt}
             fill
             sizes="(max-width: 768px) 100vw, 360px"
-            className="object-cover object-top"
+            className="object-cover object-center"
             priority={modalOpen}
           />
         </div>
