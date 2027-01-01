@@ -72,7 +72,7 @@ export function googleDriveViewUrl(fileId: string): string {
  * Each day maps to one .m4a audio reminder (Day 1.m4a – Day 30.m4a).
  */
 export const DRIVE_FILES: Record<number, string> = {
-  1: "1q1hQBP_zU9YC6j3EjvLpovVLX-ltWS43",
+  1: "1ccWYwb56WlTnFkqj21tvw_aUIkTPu78L",
   2: "16t9Z4XqyJj9jkKvLdmONewFy3AKQgzU5",
   3: "1kn0evExzf8ehLUiTeGHjiR1pJl3iCCnm",
   4: "1eO5j2YKmqu7KZhPXKz4wO3dp1ZRlHNwm",
